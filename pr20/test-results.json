@@ -1,0 +1,622 @@
+[
+  {
+    "id": "TC-01",
+    "name": "Закрытая страница",
+    "precondition": "Гость",
+    "steps": "Открыть список",
+    "data": "bugs",
+    "expected": "303",
+    "actual": "303",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-02",
+    "name": "Регистрация",
+    "precondition": "Гость",
+    "steps": "Отправить форму",
+    "data": "tester@example.test",
+    "expected": "303",
+    "actual": "303",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-03",
+    "name": "Дубликат email",
+    "precondition": "Пользователь создан",
+    "steps": "Повторить регистрацию",
+    "data": "TESTER@example.test",
+    "expected": "422",
+    "actual": "422",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-04",
+    "name": "Неверный email",
+    "precondition": "Гость",
+    "steps": "Отправить форму",
+    "data": "bad",
+    "expected": "422",
+    "actual": "422",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-05",
+    "name": "Короткий пароль",
+    "precondition": "Гость",
+    "steps": "Отправить форму",
+    "data": "123",
+    "expected": "422",
+    "actual": "422",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-06",
+    "name": "CSRF регистрации",
+    "precondition": "Гость",
+    "steps": "Удалить токен и отправить",
+    "data": "пустой токен",
+    "expected": "403",
+    "actual": "403",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-07",
+    "name": "Неверный пароль",
+    "precondition": "Тестер создан",
+    "steps": "Войти",
+    "data": "неверный пароль",
+    "expected": "422",
+    "actual": "422",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-08",
+    "name": "Вход",
+    "precondition": "Тестер создан",
+    "steps": "Войти",
+    "data": "верный пароль",
+    "expected": "303",
+    "actual": "303",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-09",
+    "name": "Создание проекта",
+    "precondition": "Тестер вошёл",
+    "steps": "Отправить форму",
+    "data": "AUD-01",
+    "expected": "303",
+    "actual": "303",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-10",
+    "name": "Дубликат кода",
+    "precondition": "Проект создан",
+    "steps": "Повторить создание",
+    "data": "AUD-01",
+    "expected": "422",
+    "actual": "422",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-11",
+    "name": "Чужой проект",
+    "precondition": "Другой тестер вошёл",
+    "steps": "Подменить ID при изменении",
+    "data": "id=1",
+    "expected": "403",
+    "actual": "403",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-12",
+    "name": "Заказчик создаёт проект",
+    "precondition": "Заказчик вошёл",
+    "steps": "Отправить форму",
+    "data": "AUD-02",
+    "expected": "403",
+    "actual": "403",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-13",
+    "name": "Разработчик создаёт проект",
+    "precondition": "Разработчик вошёл",
+    "steps": "Отправить форму",
+    "data": "AUD-03",
+    "expected": "403",
+    "actual": "403",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-14",
+    "name": "Доступ к аудиту",
+    "precondition": "Тестер вошёл",
+    "steps": "Открыть аудит",
+    "data": "audit",
+    "expected": "403",
+    "actual": "403",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-15",
+    "name": "Аудит администратора",
+    "precondition": "Администратор вошёл",
+    "steps": "Открыть аудит",
+    "data": "audit",
+    "expected": "200",
+    "actual": "200",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-16",
+    "name": "Создание дефекта",
+    "precondition": "Проект создан",
+    "steps": "Сохранить карточку",
+    "data": "High",
+    "expected": "303",
+    "actual": "303",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-17",
+    "name": "Несуществующий проект",
+    "precondition": "Тестер вошёл",
+    "steps": "Подменить проект",
+    "data": "999",
+    "expected": "422",
+    "actual": "422",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-18",
+    "name": "Недопустимый приоритет",
+    "precondition": "Тестер вошёл",
+    "steps": "Подменить приоритет",
+    "data": "Urgent",
+    "expected": "422",
+    "actual": "422",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-19",
+    "name": "Чужая карточка",
+    "precondition": "Другой тестер вошёл",
+    "steps": "Подменить ID",
+    "data": "id=1",
+    "expected": "403",
+    "actual": "403",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-20",
+    "name": "Заказчик меняет карточку",
+    "precondition": "Заказчик вошёл",
+    "steps": "Отправить изменение",
+    "data": "id=1",
+    "expected": "403",
+    "actual": "403",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-21",
+    "name": "CSRF изменения",
+    "precondition": "Дефект создан",
+    "steps": "Отправить без токена",
+    "data": "id=1",
+    "expected": "403",
+    "actual": "403",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-22",
+    "name": "Просмотр карточки",
+    "precondition": "Дефект создан",
+    "steps": "Открыть карточку",
+    "data": "id=1",
+    "expected": "200: да",
+    "actual": "200: да",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-23",
+    "name": "Изменение карточки",
+    "precondition": "Автор вошёл",
+    "steps": "Изменить описание",
+    "data": "Обновлено",
+    "expected": "303",
+    "actual": "303",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-24",
+    "name": "SQL в поиске",
+    "precondition": "Есть один дефект",
+    "steps": "Ввести строку SQL",
+    "data": "' OR 1=1 --",
+    "expected": "200: да",
+    "actual": "200: да",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-25",
+    "name": "Фильтр и сортировка",
+    "precondition": "Есть один дефект",
+    "steps": "Выбрать фильтры",
+    "data": "High, New",
+    "expected": "200: да",
+    "actual": "200: да",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-26",
+    "name": "Некорректная сортировка",
+    "precondition": "Тестер вошёл",
+    "steps": "Передать параметр",
+    "data": "sort=bad",
+    "expected": "422",
+    "actual": "422",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-27",
+    "name": "Некорректный ID",
+    "precondition": "Тестер вошёл",
+    "steps": "Открыть карточку",
+    "data": "id=abc",
+    "expected": "422",
+    "actual": "422",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-28",
+    "name": "Несуществующий ID",
+    "precondition": "Тестер вошёл",
+    "steps": "Открыть карточку",
+    "data": "id=999",
+    "expected": "404",
+    "actual": "404",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-29",
+    "name": "Запрет пропуска статуса",
+    "precondition": "Статус New",
+    "steps": "Передать Closed",
+    "data": "Closed",
+    "expected": "403",
+    "actual": "403",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-30",
+    "name": "Заказчик меняет статус",
+    "precondition": "Статус New",
+    "steps": "Передать Review",
+    "data": "Review",
+    "expected": "403",
+    "actual": "403",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-31",
+    "name": "Начало проверки",
+    "precondition": "Статус New",
+    "steps": "Перевести в Review",
+    "data": "Review",
+    "expected": "303",
+    "actual": "303",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-32",
+    "name": "Подтверждение",
+    "precondition": "Статус Review",
+    "steps": "Перевести в Confirmed",
+    "data": "Confirmed",
+    "expected": "303",
+    "actual": "303",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-33",
+    "name": "Просмотр чужого дефекта разработчиком",
+    "precondition": "Дефект не назначен",
+    "steps": "Открыть карточку",
+    "data": "id=1",
+    "expected": "403",
+    "actual": "403",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-34",
+    "name": "Поиск разработчика",
+    "precondition": "Дефект не назначен",
+    "steps": "Открыть список",
+    "data": "нет назначений",
+    "expected": "200: да",
+    "actual": "200: да",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-35",
+    "name": "Dashboard разработчика",
+    "precondition": "Дефект не назначен",
+    "steps": "Открыть панель",
+    "data": "total=0",
+    "expected": "200: да",
+    "actual": "200: да",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-36",
+    "name": "Комментарий к чужому дефекту",
+    "precondition": "Дефект не назначен",
+    "steps": "Отправить комментарий",
+    "data": "id=1",
+    "expected": "403",
+    "actual": "403",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-37",
+    "name": "Разработчик меняет карточку",
+    "precondition": "Разработчик вошёл",
+    "steps": "Отправить изменение",
+    "data": "id=1",
+    "expected": "403",
+    "actual": "403",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-38",
+    "name": "Неназначенный разработчик",
+    "precondition": "Статус Confirmed",
+    "steps": "Изменить статус",
+    "data": "In Progress",
+    "expected": "403",
+    "actual": "403",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-39",
+    "name": "Назначение разработчика",
+    "precondition": "Статус Confirmed",
+    "steps": "Изменить исполнителя",
+    "data": "developer",
+    "expected": "303",
+    "actual": "303",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-40",
+    "name": "Назначенная карточка",
+    "precondition": "Разработчик назначен",
+    "steps": "Открыть карточку",
+    "data": "id=1",
+    "expected": "200",
+    "actual": "200",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-41",
+    "name": "Поиск назначенного дефекта",
+    "precondition": "Разработчик назначен",
+    "steps": "Открыть список",
+    "data": "total=1",
+    "expected": "200: да",
+    "actual": "200: да",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-42",
+    "name": "Работа над дефектом",
+    "precondition": "Разработчик назначен",
+    "steps": "Перевести в In Progress",
+    "data": "In Progress",
+    "expected": "303",
+    "actual": "303",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-43",
+    "name": "Исправление",
+    "precondition": "Статус In Progress",
+    "steps": "Перевести в Fixed",
+    "data": "Fixed",
+    "expected": "303",
+    "actual": "303",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-44",
+    "name": "Закрытие",
+    "precondition": "Статус Fixed",
+    "steps": "Перевести в Closed",
+    "data": "Closed",
+    "expected": "303",
+    "actual": "303",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-45",
+    "name": "История",
+    "precondition": "Статус Closed",
+    "steps": "Открыть историю",
+    "data": "Closed",
+    "expected": "200: да",
+    "actual": "200: да",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-46",
+    "name": "Пустой комментарий",
+    "precondition": "Дефект создан",
+    "steps": "Отправить пробелы",
+    "data": "пусто",
+    "expected": "422",
+    "actual": "422",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-47",
+    "name": "Комментарий",
+    "precondition": "Заказчик вошёл",
+    "steps": "Добавить комментарий",
+    "data": "Проверено",
+    "expected": "303",
+    "actual": "303",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-48",
+    "name": "XSS",
+    "precondition": "Заказчик вошёл",
+    "steps": "Добавить HTML в комментарий",
+    "data": "<script>",
+    "expected": "303",
+    "actual": "303",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-49",
+    "name": "Экранирование XSS",
+    "precondition": "HTML сохранён",
+    "steps": "Открыть карточку",
+    "data": "HTML entities",
+    "expected": "200: да",
+    "actual": "200: да",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-50",
+    "name": "Удаление проекта с дефектом",
+    "precondition": "Проект содержит дефект",
+    "steps": "Удалить проект",
+    "data": "id=1",
+    "expected": "422",
+    "actual": "422",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-51",
+    "name": "Администратор",
+    "precondition": "Администратор вошёл",
+    "steps": "Открыть проект",
+    "data": "AUD-01",
+    "expected": "200: да",
+    "actual": "200: да",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-52",
+    "name": "Dashboard",
+    "precondition": "Один закрытый дефект",
+    "steps": "Открыть панель",
+    "data": "total=1",
+    "expected": "200: да",
+    "actual": "200: да",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-53",
+    "name": "Целостность SQLite",
+    "precondition": "Тестовые данные сохранены",
+    "steps": "PRAGMA integrity_check",
+    "data": "SQLite",
+    "expected": "ok",
+    "actual": "ok",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-54",
+    "name": "Внешние ключи",
+    "precondition": "Тестовые данные сохранены",
+    "steps": "PRAGMA foreign_key_check",
+    "data": "SQLite",
+    "expected": "0",
+    "actual": "0",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-55",
+    "name": "Записи истории",
+    "precondition": "Выполнены 5 переходов",
+    "steps": "Посчитать записи",
+    "data": "bug_history",
+    "expected": "5",
+    "actual": "5",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-56",
+    "name": "Ограничение статуса",
+    "precondition": "База заполнена",
+    "steps": "Попытаться нарушить ограничение",
+    "data": "UPDATE bugs SET status='Unknown' WHERE bug_id=1",
+    "expected": "отклонено",
+    "actual": "отклонено",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-57",
+    "name": "Ограничение приоритета",
+    "precondition": "База заполнена",
+    "steps": "Попытаться нарушить ограничение",
+    "data": "UPDATE bugs SET priority='Unknown' WHERE bug_id=1",
+    "expected": "отклонено",
+    "actual": "отклонено",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-58",
+    "name": "Внешний ключ проекта",
+    "precondition": "База заполнена",
+    "steps": "Попытаться нарушить ограничение",
+    "data": "UPDATE bugs SET project_id=999 WHERE bug_id=1",
+    "expected": "отклонено",
+    "actual": "отклонено",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-59",
+    "name": "История только для чтения",
+    "precondition": "База заполнена",
+    "steps": "Попытаться нарушить ограничение",
+    "data": "UPDATE bug_history SET old_status='New' WHERE history_id=1",
+    "expected": "отклонено",
+    "actual": "отклонено",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-60",
+    "name": "Выход",
+    "precondition": "Тестер вошёл",
+    "steps": "Завершить сессию",
+    "data": "logout",
+    "expected": "303",
+    "actual": "303",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-61",
+    "name": "Сессия завершена",
+    "precondition": "Выполнен выход",
+    "steps": "Открыть Dashboard",
+    "data": "dashboard",
+    "expected": "303",
+    "actual": "303",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-62",
+    "name": "Перенос базы ПР 19",
+    "precondition": "Новая временная база",
+    "steps": "Скопировать базу в новый файл",
+    "data": "версия 5",
+    "expected": "5",
+    "actual": "5",
+    "status": "PASS"
+  }
+]
