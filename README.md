@@ -11,6 +11,7 @@
 - [Отчёт DOCX](docs/PR13_Parfenova.docx)
 - [ПР 14 · SQLite и PHP PDO](pr14/README.md)
 - [ПР 15 · Регистрация и авторизация](pr15/README.md)
+- [ПР 16 · Управление проектами](pr16/README.md)
 
 ## Просмотр
 
