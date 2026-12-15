@@ -1,5 +1,7 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__ . '/../ui/journal.php';
+journalTheme();
 require __DIR__ . '/db.php';
 require __DIR__ . '/../pr15/auth.php';
 require __DIR__ . '/../pr15/bugs.php';
@@ -149,31 +151,11 @@ $token = csrfToken();
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BugHunter · Проекты</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#edf5fc;color:#23384a;font:16px Arial,sans-serif}
-header{background:#123d64;color:white;padding:18px max(5%,calc((100% - 1100px)/2));display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-header strong{font-size:23px}header a{color:white;text-decoration:none}header form{margin:0}
-main{max-width:1100px;margin:32px auto;padding:0 20px}h1,h2{color:#174c78}p{line-height:1.55}
-.card{background:white;border:1px solid #c9ddec;border-radius:10px;padding:22px;margin-top:20px}.narrow{max-width:560px}
-label{display:block;margin:12px 0 5px}input,textarea,select,button,.button{font:inherit;padding:10px 12px;border:1px solid #a7c3d9;border-radius:6px}
-input:not([type=hidden]),textarea,select{width:100%}button,.button{background:#1767a6;color:white;cursor:pointer;text-decoration:none;display:inline-block}
-.danger{background:#a23535}.actions{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}form{margin:0}
-.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:10px;border-bottom:1px solid #d5e4ef;vertical-align:top}th{background:#e2f0fb}
-.error,.notice{padding:12px;border-radius:6px}.error{background:#fff0f0;color:#8f2424}.notice{background:#e3f3ff;color:#174c78}
-.muted{color:#526d83}a{color:#145487}.inline{display:flex;gap:6px;flex-wrap:wrap}.inline select{width:auto}
-</style>
+<style><?php journalStyles(); ?></style>
 </head>
-<body>
-<header><strong>BugHunter</strong>
-<?php if ($user): ?>
-    <a href="/?page=projects">Проекты</a><a href="/?page=bugs">Дефекты</a>
-    <span><?= h($user['full_name']) ?> · <?= isAdmin($user) ? 'admin' : 'user' ?></span>
-    <form method="post" action="/?page=logout"><?php tokenField($token); ?><button>Выйти</button></form>
-<?php else: ?>
-    <a href="/?page=login">Вход</a><a href="/?page=register">Регистрация</a>
-<?php endif; ?>
-</header>
-<main>
+<body class="<?= journalDark() ? 'dark' : 'light' ?>">
+<?php journalNav($user, $token, 16); ?>
+<main class="stage">
 <p class="muted">ПР 16 · Парфёнова Д. Г. · Управление проектами</p>
 <?php if ($error): ?><p class="error" role="alert"><?= h($error) ?></p><?php endif; ?>
 <?php if ($notice): ?><p class="notice" role="status"><?= h($notice) ?></p><?php endif; ?>
