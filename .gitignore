@@ -1,0 +1,7 @@
+.idea/
+.vscode/
+*.db
+!pr14/data/bughunter.db
+*.sqlite*
+__pycache__/
+.venv/

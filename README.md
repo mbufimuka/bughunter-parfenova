@@ -9,6 +9,7 @@
 - [ER-диаграмма и описание связей](docs/er.md)
 - [Логическая схема SQLite](database/schema.sql)
 - [Отчёт DOCX](docs/PR13_Parfenova.docx)
+- [ПР 14 · SQLite и PHP PDO](pr14/README.md)
 
 ## Просмотр
 
