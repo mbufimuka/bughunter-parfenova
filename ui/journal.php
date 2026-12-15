@@ -44,7 +44,10 @@ function journalNav(?array $user, string $token, int $version): void
     if ($user) {
         if ($version >= 19) { echo '<a href="/?page=dashboard">Dashboard</a>'; }
         if ($version >= 16) { echo '<a href="/?page=projects">Проекты</a>'; }
-        echo '<a href="/?page=bugs">Дефекты</a><a href="/?page=' . ($version === 15 ? 'create' : 'bug-create') . '">Создать дефект</a>';
+        echo '<a href="/?page=bugs">Дефекты</a>';
+        if ($version < 20 || in_array($user['role'], ['tester', 'admin'], true)) {
+            echo '<a href="/?page=' . ($version === 15 ? 'create' : 'bug-create') . '">Создать дефект</a>';
+        }
     } else {
         echo '<a href="/?page=login">Вход</a><a href="/?page=register">Регистрация</a>';
     }
