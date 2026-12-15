@@ -1,5 +1,7 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__ . '/../ui/journal.php';
+journalTheme();
 require __DIR__ . '/db.php';
 
 function escapeHtml(string $value): string
@@ -24,20 +26,11 @@ try {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>BugHunter · ПР 14</title>
-    <style>
-        *{box-sizing:border-box}body{margin:0;font:16px Arial,sans-serif;color:#23384a;background:#edf5fc}
-        header{background:#123d64;color:white;padding:22px max(5%,calc((100% - 1100px)/2))}
-        header strong{font-size:23px}main{max-width:1100px;margin:32px auto;padding:0 20px}
-        h1{color:#174c78;margin-bottom:8px}p{line-height:1.55}.card{background:white;border:1px solid #c9ddec;border-radius:10px;padding:22px;margin-top:22px}
-        form{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}input,button{font:inherit;padding:10px 14px;border:1px solid #a7c3d9;border-radius:6px}
-        button{background:#1767a6;color:white;cursor:pointer}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;text-align:left}
-        th,td{padding:12px;border-bottom:1px solid #d5e4ef}th{background:#e2f0fb}.tag{color:#145487;font-weight:bold}
-        .error{color:#8f2424;background:#fff0f0;padding:12px;border-radius:6px}small{color:#526d83}
-    </style>
+    <style><?php journalStyles(); ?></style>
 </head>
-<body>
-<header><strong>BugHunter</strong> · База данных</header>
-<main>
+<body class="<?= journalDark() ? 'dark' : 'light' ?>">
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div><header class="nav"><a class="logo" href="/">bug<i>.</i>hunter<i>.</i></a><nav class="links"><a href="/">Реестр дефектов</a></nav><div class="acts"><?php journalThemeLink(); ?></div></header>
+<main class="stage">
     <h1>Реестр дефектов</h1>
     <p>ПР 14 · Парфёнова Д. Г. · Проверочная выборка SQLite через PDO</p>
     <section class="card">
