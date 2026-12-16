@@ -1,9 +1,0 @@
-erDiagram
-    users |o--o{ projects : "lead_id"
-    users ||--o{ bugs : "author_id"
-    users |o--o{ bugs : "assignee_id"
-    projects ||--o{ bugs : "project_id"
-    users ||--o{ comments : "user_id"
-    users ||--o{ bug_history : "changed_by"
-    bugs ||--o{ comments : "bug_id"
-    bugs ||--o{ bug_history : "bug_id"
